@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pratyusha // Celestial Birthday 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p: #ff0077;
+            --s: #8a2be2;
+            --soft: #ffb6c1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            background: #000; color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; height: 100vh; width: 100vw;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* High-Saturate Mesh Gradient Engine */
+        #bg-engine {
+            position: fixed; inset: 0; z-index: -5;
+            background: radial-gradient(circle at 50% 50%, #1a001a 0%, #000 100%);
+        }
+
+        .mesh-blob {
+            position: absolute; border-radius: 50%;
+            filter: blur(100px); opacity: 0.7;
+            pointer-events: none; mix-blend-mode: screen;
+            animation: move 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-20%, -20%) scale(1); }
+            100% { transform: translate(20%, 20%) scale(1.4); }
+        }
+
+        /* Cutesy Decorative Engine */
+        .decor-star {
+            position: absolute; pointer-events: none;
+            color: var(--soft); opacity: 0.4;
+            z-index: -1; font-size: 24px;
+            filter: drop-shadow(0 0 10px var(--p));
+        }
+
+        /* Universal Stage */
+        #stage {
+            position: relative; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            perspective: 2000px;
+        }
+
+        /* The Master Glass Portal (First Page Anchor) */
+        .portal-card {
+            background: var(--glass);
+            backdrop-filter: blur(80px) saturate(200%);
+            -webkit-backdrop-filter: blur(80px) saturate(200%);
+            border: 1px solid var(--border);
+            border-radius: 48px;
+            padding: 4.5rem 2.5rem;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 80px 150px rgba(0,0,0,0.6);
+            opacity: 0;
+            transform: scale(0.85) translateY(30px);
+            z-index: 1000;
+        }
+
+        /* Typography - FIXED No Clipping */
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 12vw, 7.5rem);
+            line-height: 1.2; letter-spacing: -0.05em;
+            font-style: italic;
+            background: linear-gradient(to bottom, #fff 40%, var(--p) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .name-banner {
+            font-weight: 100; letter-spacing: 0.8em;
+            text-transform: uppercase;
+            font-size: clamp(0.8rem, 3.5vw, 2rem);
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .praise-line {
+            font-weight: 300; font-style: italic;
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            color: var(--soft);
+            opacity: 0; transform: translateY(10px);
+            letter-spacing: 0.1em;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Premium Button */
+        .btn-divine {
+            padding: 1.4rem 4.5rem;
+            background: #fff; color: #000;
+            border-radius: 100px; font-weight: 900;
+            font-size: 0.75rem; letter-spacing: 0.4em;
+            text-transform: uppercase; border: none;
+            cursor: pointer; opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-divine:hover {
+            background: var(--p); color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 0, 119, 0.5);
+        }
+
+        /* The Final Message Glass */
+        .wish-pane {
+            position: absolute; width: 90%; max-width: 480px;
+            background: var(--glass);
+            backdrop-filter: blur(60px) saturate(180%);
+            -webkit-backdrop-filter: blur(60px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 3rem; text-align: center;
+            opacity: 0; transform: scale(0.9);
+            pointer-events: none; z-index: 5000;
+        }
+
+        /* Kinetic Photos */
+        .photo-card {
+            position: absolute; width: clamp(150px, 42vw, 270px);
+            aspect-ratio: 4/5; border-radius: 28px;
+            object-fit: cover; border: 2.5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            opacity: 0; z-index: 50;
+            top: 50%; left: 50%;
+            margin-left: -75px; margin-top: -100px;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            z-index: 9999;
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="bg-engine">
+        <div class="mesh-blob" style="background: var(--p); width: 85vw; height: 85vw; top: -15%; left: -10%;"></div>
+        <div class="mesh-blob" style="background: var(--s); width: 75vw; height: 75vw; bottom: -5%; right: -5%;"></div>
+        <div class="mesh-blob" style="background: #4400ff; width: 55vw; height: 55vw; top: 35%; left: 30%; opacity: 0.2;"></div>
+    </div>
+    
+    <div id="decor-layer"></div>
+
+    <main id="stage">
+        <!-- FIRST PAGE: The Master Portal -->
+        <div id="first-page" class="portal-card">
+            <h1 class="hero-title" id="t1">Happy</h1>
+            <h1 class="hero-title" id="t2">Birthday</h1>
+            <div class="name-banner" id="p-name">Pratyusha</div>
+            <p class="praise-line" id="praise">Radiant, Brilliant, and Simply Divine.</p>
+            <button class="btn-divine" id="unlock-btn">Unlock Magic</button>
+        </div>
+
+        <div id="photo-cluster"></div>
+
+        <div id="wish-box" class="wish-pane">
+            <span class="text-[10px] uppercase tracking-[1em] text-pink-400 font-black block mb-8">Celestial Tribute</span>
+            <p class="text-3xl font-serif italic mb-10 leading-snug">
+                "Your light is the most beautiful thing in this universe. Never stop shining, Pratyusha."
+            </p>
+            <div class="w-20 h-[1.5px] bg-white/30 mx-auto mb-8"></div>
+            <p class="text-[12px] uppercase tracking-[0.6em] text-white/50">Happy Birthday, Pratyusha</p>
+        </div>
+    </main>
+
+    <script>
+        const photos = [
+            'Videos/k/646879077_1244805030517888_3246167462745004865_n.jpg',
+            'Videos/k/648158863_26221710114154778_473217334087680995_n.jpg',
+            'Videos/k/649240175_917666541125994_452078950314145388_n.jpg',
+            'Videos/k/649824710_4352430298328555_2366392945810242937_n.png'
+        ];
+
+        // 1. Cutesy Decor Engine (Active Immediately)
+        const spawnDecor = () => {
+            const layer = document.getElementById('decor-layer');
+            const items = ['❤', '✦', '✿', '★', '♥', '✨', '☽'];
+            for(let i=0; i<35; i++) {
+                const el = document.createElement('div');
+                el.className = 'decor-star';
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.top = Math.random() * 100 + '%';
+                layer.appendChild(el);
+                gsap.to(el, {
+                    y: 'random(-200, 200)', x: 'random(-150, 150)',
+                    rotation: 'random(-60, 60)', opacity: 'random(0.2, 0.7)',
+                    duration: 'random(8, 16)', repeat: -1, yoyo: true, ease: "sine.inOut"
+                });
+            }
+        };
+        spawnDecor();
+
+        // 2. Entrance Sequence
+        const entrance = gsap.timeline();
+        entrance.to("#first-page", { opacity: 1, scale: 1, y: 0, duration: 2, ease: "expo.out", delay: 0.5 })
+                .to("#praise", { opacity: 1, y: 0, duration: 1.5, ease: "power2.out" }, "-=1")
+                .to("#unlock-btn", { opacity: 1, duration: 1, ease: "power3.out" }, "-=0.8");
+
+        const btn = document.getElementById('unlock-btn');
+        btn.addEventListener('click', () => {
+            gsap.to("#first-page", { opacity: 0, scale: 0.8, duration: 1, ease: "expo.inOut", onComplete: () => {
+                document.getElementById('first-page').style.display = 'none';
+            }});
+
+            const gallery = document.getElementById('photo-cluster');
+            const vectors = [{x:-1.15, y:-1.1}, {x:1.15, y:-1.1}, {x:-1.15, y:1.1}, {x:1.15, y:1.1}];
+            
+            photos.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.src = src; img.className = 'photo-card';
+                gallery.appendChild(img);
+                const v = vectors[i % 4];
+                const hDist = window.innerWidth * 0.38;
+                const vDist = window.innerHeight * 0.36;
+
+                gsap.fromTo(img, 
+                    { opacity: 0, scale: 0.1, x: 0, y: 0 },
+                    {
+                        opacity: 1, scale: 1,
+                        x: v.x * hDist, y: v.y * vDist,
+                        rotation: v.x * 12,
+                        duration: 2.5, delay: 0.4 + (i * 0.15),
+                        ease: "expo.out"
+                    }
+                );
+            });
+
+            gsap.to("#wish-box", {
+                opacity: 1, scale: 1,
+                duration: 2.5, delay: 1.5,
+                ease: "expo.out",
+                pointerEvents: "auto"
+            });
+
+            gsap.to("body", { backgroundColor: "#15001a", duration: 2 });
+        });
+    </script>
+    <div class="watermark">byy anik</div>
+</body>
+</html>
